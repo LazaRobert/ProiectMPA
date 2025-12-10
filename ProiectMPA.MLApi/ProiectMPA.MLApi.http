@@ -1,0 +1,6 @@
+@ProiectMPA.MLApi_HostAddress = http://localhost:5045
+
+GET {{ProiectMPA.MLApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

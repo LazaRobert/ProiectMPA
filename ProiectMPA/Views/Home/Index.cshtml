@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4 fw-bold">Proiect MPA - Filme</h1>
+    <p class="lead">Sistem de management Cinema cu integrare AI si gRPC</p>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0"> Movie Database</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Gestioneaza lista de filme, actori, regizori si genuri.
+                        Poti adauga, edita sau sterge inregistrari.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Movies" asp-action="Index" class="btn btn-outline-primary btn-lg">
+                            Vezi Lista Filme
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0"> AI Sentiment Analysis</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Testeaza motorul de Machine Learning. Scrie o recenzie si
+                        afla automat daca este Pozitiva sau Negativa.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Movies" asp-action="AnalyzeReview" class="btn btn-outline-success btn-lg">
+                            Testeaza AI-ul
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

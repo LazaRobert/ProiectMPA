@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProiectMPA.Grpc";
+
+package ticket;
+
+service TicketSystem {
+  rpc GetTicketStatus (TicketRequest) returns (TicketReply);
+}
+
+message TicketRequest {
+  string movieTitle = 1;
+}
+
+message TicketReply {
+  bool isAvailable = 1;
+  int32 remainingTickets = 2;
+  string message = 3;
+}

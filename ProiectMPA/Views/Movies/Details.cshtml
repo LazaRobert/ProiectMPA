@@ -1,0 +1,68 @@
+﻿@model ProiectMPA.Models.Movie
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Movie Details</h1>
+
+<div>
+    <h4>@Model.Title</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Title</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Title)</dd>
+
+        <dt class="col-sm-2">Release Date</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.ReleaseDate)</dd>
+
+        <dt class="col-sm-2">Price</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Price)</dd>
+
+        <dt class="col-sm-2">Genre</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Genre.Name)</dd>
+
+        <dt class="col-sm-2">Director</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Director.FullName)</dd>
+
+        <dt class="col-sm-2">Cast</dt>
+        <dd class="col-sm-10">
+            @if (Model.MovieCasts != null && Model.MovieCasts.Any())
+            {
+                <ul>
+                    @foreach (var cast in Model.MovieCasts)
+                    {
+                        <li>@cast.Actor.FullName</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span>No actors listed.</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<hr />
+<div class="card border-info mb-3" style="max-width: 25rem;">
+    <div class="card-header bg-info text-white">
+        <strong> gRPC Box Office Check</strong>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.IsAvailable == true)
+        {
+            <h5 class="card-title text-success">@ViewBag.TicketMessage</h5>
+            <p class="card-text">Remaining tickets: <strong>@ViewBag.TicketCount</strong></p>
+        }
+        else
+        {
+            <h5 class="card-title text-danger">@ViewBag.TicketMessage</h5>
+            <p class="card-text text-muted">Please check back later.</p>
+        }
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

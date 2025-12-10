@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ProiectMPA.Grpc/ProiectMPA.Grpc.csproj" />
+  <Project Path="ProiectMPA.MLApi/ProiectMPA.MLApi.csproj" />
+  <Project Path="ProiectMPA/ProiectMPA.csproj" />
+</Solution>

@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "AI Analysis";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3> Movie Review Sentiment Analysis</h3>
+        </div>
+        <div class="card-body">
+            <p>Enter a movie review below to see if our AI thinks it's Positive or Negative.</p>
+
+            <form asp-action="AnalyzeReview" method="post">
+                <div class="form-group mb-3">
+                    <textarea name="comment" class="form-control" rows="4" placeholder="Type your review here (e.g., 'This movie was a masterpiece!')">@ViewBag.LastComment</textarea>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg">Analyze Sentiment</button>
+            </form>
+
+            @if (ViewBag.Prediction != null)
+            {
+                <hr />
+                <div class="mt-4 text-center">
+                    <h4>Result:</h4>
+                    @if (ViewBag.Prediction == "Positive")
+                    {
+                        <h2 class="text-success fw-bold">👍 POSITIVE</h2>
+                    }
+                    else
+                    {
+                        <h2 class="text-danger fw-bold">👎 NEGATIVE</h2>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Back to Movies</a>
+    </div>
+</div>
